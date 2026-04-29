@@ -66,7 +66,7 @@ export default function BehindTheScenes() {
       )}
 
       <nav className="sticky top-0 z-50 bg-black/90 backdrop-blur-md border-b border-zinc-900 px-12 py-8 flex justify-between items-center">
-        <Link href="/" className="text-white font-bold tracking-[0.5em] text-[11px] uppercase hover:opacity-70">
+        <Link href="/" className="text-white font-bold tracking-[0.5em] text-[11px] uppercase hover:opacity-70 transition-all duration-500">
           Luka Verhaert
         </Link>
         <div className="flex gap-16 text-[11px] uppercase tracking-[0.5em] font-medium">
@@ -87,7 +87,7 @@ export default function BehindTheScenes() {
         <header className="max-w-[850px] mb-16 space-y-4">
           <div className="space-y-1">
             <p className="text-[10px] uppercase tracking-[0.5em] text-zinc-500 font-bold">Proces</p>
-            <h1 className="text-4xl md:text-5xl font-bold text-white uppercase tracking-tight leading-none">
+            <h1 className="text-4xl md:text-5xl font-bold text-white uppercase tracking-tight leading-none whitespace-nowrap">
               Behind The Scenes
             </h1>
           </div>
@@ -97,58 +97,67 @@ export default function BehindTheScenes() {
         </header>
 
         <div className="space-y-24">
-          {fases.map((fase, i) => (
-            <section key={i} className="space-y-10">
-              <div className="max-w-[850px] border-t border-zinc-900 pt-8">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-                  <div className="md:col-span-4">
-                    <p className="text-[10px] uppercase tracking-[0.4em] text-zinc-500 mb-1">{fase.titel}</p>
-                    <h2 className="text-white font-bold uppercase tracking-[0.2em] text-[11px]">{fase.ondertitel}</h2>
-                  </div>
-                  <div className="md:col-span-8">
-                    <p className="text-[15px] text-zinc-400 leading-relaxed font-light italic">{fase.beschrijving}</p>
+          {fases.map((fase, i) => {
+            // WE DEFINIËREN HIER DE VARIABELEN VOOR DE JSX
+            const fotoslijst = fase.fotos || [];
+            const sceneslijst = fase.scenes || [];
+
+            return (
+              <section key={i} className="space-y-10">
+                <div className="max-w-[850px] border-t border-zinc-900 pt-8">
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <div className="md:col-span-4">
+                      <p className="text-[10px] uppercase tracking-[0.4em] text-zinc-500 mb-1">{fase.titel}</p>
+                      <h2 className="text-white font-bold uppercase tracking-[0.2em] text-[11px]">{fase.ondertitel}</h2>
+                    </div>
+                    <div className="md:col-span-8">
+                      <p className="text-[15px] text-zinc-400 leading-relaxed font-light italic">{fase.beschrijving}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="w-full">
-                {/* AANGEPASTE LOGICA HIERONDER */}
-                {fase.isScenes ? (
-                  <div className="space-y-20">
-                    {fase.scenes?.map((scene, idx) => (
-                      <div key={idx} className="space-y-5">
-                        <div className="flex items-center gap-4">
-                          <span className="h-[1px] w-8 bg-zinc-500"></span>
-                          <h3 className="text-[10px] uppercase tracking-[0.5em] text-white font-bold">{scene.naam}</h3>
+                <div className="w-full">
+                  {!fase.isScenes ? (
+                    <div className={`grid gap-4 ${fotoslijst.length === 2 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 md:grid-cols-3'}`}>
+                      {fotoslijst.map((foto, idx) => (
+                        <div 
+                          key={idx} 
+                          className="relative aspect-[3/2] bg-zinc-900 border border-zinc-900/50 cursor-zoom-in overflow-hidden group"
+                          onClick={() => setSelectedImage(foto)}
+                        >
+                          <Image src={foto} alt="BTS" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
                         </div>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 h-auto md:h-[500px]">
-                          <div className="md:col-span-2 relative h-[300px] md:h-full bg-zinc-900 border border-zinc-900/50 cursor-zoom-in overflow-hidden group" onClick={() => setSelectedImage(scene.fotos[0])}>
-                            <Image src={scene.fotos[0]} alt={scene.naam} fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="space-y-20">
+                      {sceneslijst.map((scene, idx) => (
+                        <div key={idx} className="space-y-5">
+                          <div className="flex items-center gap-4">
+                            <span className="h-[1px] w-8 bg-zinc-500"></span>
+                            <h3 className="text-[10px] uppercase tracking-[0.5em] text-white font-bold">{scene.naam}</h3>
                           </div>
-                          <div className="grid grid-rows-2 gap-4 h-[400px] md:h-full">
-                            <div className="relative bg-zinc-900 border border-zinc-900/50 cursor-zoom-in overflow-hidden group" onClick={() => setSelectedImage(scene.fotos[1])}>
-                              <Image src={scene.fotos[1]} alt={scene.naam} fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 h-auto md:h-[500px]">
+                            <div className="md:col-span-2 relative h-[300px] md:h-full bg-zinc-900 border border-zinc-900/50 cursor-zoom-in overflow-hidden group" onClick={() => setSelectedImage(scene.fotos[0])}>
+                              <Image src={scene.fotos[0]} alt={scene.naam} fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
                             </div>
-                            <div className="relative bg-zinc-900 border border-zinc-900/50 cursor-zoom-in overflow-hidden group" onClick={() => setSelectedImage(scene.fotos[2])}>
-                              <Image src={scene.fotos[2]} alt={scene.naam} fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <div className="grid grid-rows-2 gap-4 h-[400px] md:h-full">
+                              <div className="relative bg-zinc-900 border border-zinc-900/50 cursor-zoom-in overflow-hidden group" onClick={() => setSelectedImage(scene.fotos[1])}>
+                                <Image src={scene.fotos[1]} alt={scene.naam} fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                              </div>
+                              <div className="relative bg-zinc-900 border border-zinc-900/50 cursor-zoom-in overflow-hidden group" onClick={() => setSelectedImage(scene.fotos[2])}>
+                                <Image src={scene.fotos[2]} alt={scene.naam} fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                              </div>
                             </div>
                           </div>
                         </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className={`grid gap-4 ${fase.fotos && fase.fotos.length === 2 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 md:grid-cols-3'}`}>
-                    {fase.fotos?.map((foto, idx) => (
-                      <div key={idx} className="relative aspect-[3/2] bg-zinc-900 border border-zinc-900/50 cursor-zoom-in overflow-hidden group" onClick={() => setSelectedImage(foto)}>
-                        <Image src={foto} alt="BTS" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </section>
-          ))}
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </section>
+            );
+          })}
         </div>
         <div className="h-24" />
       </main>
