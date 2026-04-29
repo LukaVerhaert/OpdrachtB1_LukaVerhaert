@@ -27,13 +27,12 @@ export default function Fotoreeks() {
   return (
     <div className="min-h-screen bg-black text-zinc-400 font-sans selection:bg-white selection:text-black">
       
-      {/* Header met perfecte verticale uitlijning */}
+      {/* Header */}
       <nav className="sticky top-0 z-50 bg-black/95 backdrop-blur-xl border-b border-zinc-900 px-12 py-8 flex justify-between items-center">
         <Link href="/" className="text-white font-bold tracking-[0.5em] text-[11px] uppercase hover:opacity-70 transition-all duration-500 leading-none">
           Luka Verhaert
         </Link>
         
-        {/* Navigatie met subtiele correctie voor optische uitlijning */}
         <div className="flex gap-16 text-[11px] uppercase tracking-[0.5em] font-medium text-zinc-500 translate-y-[2px]">
           <Link href="/fotoreeks" className="text-white relative group transition-colors">
             Fotoreeks
@@ -50,6 +49,7 @@ export default function Fotoreeks() {
 
       <main className="max-w-[1200px] mx-auto px-6 py-20">
         
+        {/* Titel Sectie */}
         <header className="max-w-3xl mb-24 space-y-12">
           <div className="space-y-2">
             <p className="text-[11px] uppercase tracking-[0.6em] text-zinc-500 font-medium">De Confrontatie</p>
@@ -69,7 +69,7 @@ export default function Fotoreeks() {
             className="space-y-10"
           >
             <p className="text-lg md:text-2xl italic font-serif text-zinc-100 leading-relaxed max-w-2xl">
-              "De zaklamp was slechts het begin. Hier dooft de veilige afstand en leggen we de volledige wereld bloot."
+              &quot;De zaklamp was slechts het begin. Hier dooft de veilige afstand en leggen we de volledige wereld bloot.&quot;
             </p>
             
             <div className="grid md:grid-cols-2 gap-10 text-sm text-zinc-300 leading-[1.8] font-light">
@@ -93,6 +93,7 @@ export default function Fotoreeks() {
           />
         </header>
 
+        {/* Foto Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-1.5 auto-rows-[140px] md:auto-rows-[165px] bg-zinc-900 border border-zinc-900 overflow-hidden shadow-2xl">
           {balancedPhotos.map((photo) => (
             <motion.div
@@ -105,10 +106,10 @@ export default function Fotoreeks() {
                 src={photo.src}
                 alt={photo.title}
                 fill
-                className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out scale-[1.01] group-hover:scale-110"
+                className="object-cover transition-all duration-700 ease-in-out scale-[1.01] group-hover:scale-110"
                 sizes="(max-width: 768px) 100vw, 40vw"
               />
-              <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center pointer-events-none">
+              <div className="absolute inset-0 bg-black/40 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center pointer-events-none">
                 <p className="text-[9px] uppercase tracking-[0.4em] text-white font-light text-center px-4">
                   {photo.title}
                 </p>
@@ -117,6 +118,7 @@ export default function Fotoreeks() {
           ))}
         </div>
 
+        {/* Footer van de pagina */}
         <footer className="mt-40 max-w-3xl mx-auto text-center space-y-12 pb-24">
           <div className="space-y-8">
             <h2 className="text-white text-2xl uppercase tracking-[0.3em] font-semibold">Memorandum</h2>
@@ -145,6 +147,7 @@ export default function Fotoreeks() {
         </footer>
       </main>
 
+      {/* Lightbox / Vergroting */}
       <AnimatePresence>
         {selectedImage && (
           <motion.div
