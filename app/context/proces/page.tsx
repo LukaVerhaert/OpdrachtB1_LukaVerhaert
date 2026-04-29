@@ -3,10 +3,20 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 
+// Definieer het type voor een fase om TypeScript errors te voorkomen
+interface Fase {
+  titel: string;
+  ondertitel: string;
+  beschrijving: string;
+  isScenes?: boolean;
+  fotos?: string[]; // Optioneel
+  scenes?: { naam: string; fotos: string[] }[]; // Optioneel
+}
+
 export default function BehindTheScenes() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
-  const fases = [
+  const fases: Fase[] = [
     {
       titel: "01. Inspiratie & Research",
       ondertitel: "Bezoek aan het FOMU",
@@ -115,8 +125,10 @@ export default function BehindTheScenes() {
 
               <div className="w-full">
                 {!fase.isScenes ? (
-                  <div className={`grid gap-4 ${fase.fotos.length === 2 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 md:grid-cols-3'}`}>
-                    {fase.fotos.map((foto, idx) => (
+                  /* Fix: Gebruik fase.fotos?.length en een fallback naar 0 */
+                  <div className={`grid gap-4 ${(fase.fotos?.length || 0) === 2 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 md:grid-cols-3'}`}>
+                    {/* Fix: Gebruik fase.fotos?.map */}
+                    {fase.fotos?.map((foto, idx) => (
                       <div 
                         key={idx} 
                         className="relative aspect-[3/2] bg-zinc-900 border border-zinc-900/50 cursor-zoom-in overflow-hidden group"
@@ -128,7 +140,8 @@ export default function BehindTheScenes() {
                   </div>
                 ) : (
                   <div className="space-y-20">
-                    {fase.scenes.map((scene, idx) => (
+                    {/* Fix: Gebruik fase.scenes?.map */}
+                    {fase.scenes?.map((scene, idx) => (
                       <div key={idx} className="space-y-5">
                         <div className="flex items-center gap-4">
                           <span className="h-[1px] w-8 bg-zinc-500"></span>
@@ -167,7 +180,6 @@ export default function BehindTheScenes() {
           ))}
         </div>
         
-        {/* Subtiele padding onderaan voor ademruimte zonder footer-tekst */}
         <div className="h-24" />
       </main>
     </div>
