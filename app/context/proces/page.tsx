@@ -3,14 +3,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 
-// Definieer het type voor een fase om TypeScript errors te voorkomen
 interface Fase {
   titel: string;
   ondertitel: string;
   beschrijving: string;
   isScenes?: boolean;
-  fotos?: string[]; // Optioneel
-  scenes?: { naam: string; fotos: string[] }[]; // Optioneel
+  fotos?: string[];
+  scenes?: { naam: string; fotos: string[] }[];
 }
 
 export default function BehindTheScenes() {
@@ -52,20 +51,13 @@ export default function BehindTheScenes() {
   return (
     <div className="min-h-screen bg-black text-zinc-300 font-sans selection:bg-white selection:text-black">
       
-      {/* Lightbox Overlay */}
       {selectedImage && (
         <div 
           className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 md:p-12 cursor-zoom-out"
           onClick={() => setSelectedImage(null)}
         >
           <div className="relative w-full h-full">
-            <Image 
-              src={selectedImage} 
-              alt="Vergroting" 
-              fill 
-              className="object-contain"
-              priority
-            />
+            <Image src={selectedImage} alt="Vergroting" fill className="object-contain" priority />
           </div>
           <button className="absolute top-10 right-10 text-white text-[10px] uppercase tracking-[0.5em] font-bold">
             Sluiten [×]
@@ -73,9 +65,8 @@ export default function BehindTheScenes() {
         </div>
       )}
 
-      {/* Navigatie */}
       <nav className="sticky top-0 z-50 bg-black/90 backdrop-blur-md border-b border-zinc-900 px-12 py-8 flex justify-between items-center">
-        <Link href="/" className="text-white font-bold tracking-[0.5em] text-[11px] uppercase hover:opacity-70 transition-all duration-500">
+        <Link href="/" className="text-white font-bold tracking-[0.5em] text-[11px] uppercase hover:opacity-70">
           Luka Verhaert
         </Link>
         <div className="flex gap-16 text-[11px] uppercase tracking-[0.5em] font-medium">
@@ -89,7 +80,6 @@ export default function BehindTheScenes() {
       </nav>
 
       <main className="max-w-[1100px] mx-auto px-6 py-12">
-        
         <Link href="/context" className="text-[10px] uppercase tracking-[0.3em] text-zinc-600 hover:text-white transition-colors flex items-center gap-2 mb-8 font-medium">
           ← Index
         </Link>
@@ -97,12 +87,12 @@ export default function BehindTheScenes() {
         <header className="max-w-[850px] mb-16 space-y-4">
           <div className="space-y-1">
             <p className="text-[10px] uppercase tracking-[0.5em] text-zinc-500 font-bold">Proces</p>
-            <h1 className="text-4xl md:text-5xl font-bold text-white uppercase tracking-tight leading-none whitespace-nowrap">
+            <h1 className="text-4xl md:text-5xl font-bold text-white uppercase tracking-tight leading-none">
               Behind The Scenes
             </h1>
           </div>
           <p className="text-zinc-400 text-[14px] leading-relaxed max-w-[650px] font-light italic">
-            Hieronder zijn foto&apos;s te zien van mijn fotografisch proces, waarin ik me heb gefocust op de vertaling van mijn artikel naar beeld en de rauwe, ongefilterde stijl van Nan Goldin.
+            Hieronder zijn foto&apos;s te zien van mijn fotografisch proces.
           </p>
         </header>
 
@@ -116,61 +106,42 @@ export default function BehindTheScenes() {
                     <h2 className="text-white font-bold uppercase tracking-[0.2em] text-[11px]">{fase.ondertitel}</h2>
                   </div>
                   <div className="md:col-span-8">
-                    <p className="text-[15px] text-zinc-400 leading-relaxed font-light italic">
-                      {fase.beschrijving}
-                    </p>
+                    <p className="text-[15px] text-zinc-400 leading-relaxed font-light italic">{fase.beschrijving}</p>
                   </div>
                 </div>
               </div>
 
               <div className="w-full">
-                {!fase.isScenes ? (
-                  /* Fix: Gebruik fase.fotos?.length en een fallback naar 0 */
-                  <div className={`grid gap-4 ${(fase.fotos?.length || 0) === 2 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 md:grid-cols-3'}`}>
-                    {/* Fix: Gebruik fase.fotos?.map */}
-                    {fase.fotos?.map((foto, idx) => (
-                      <div 
-                        key={idx} 
-                        className="relative aspect-[3/2] bg-zinc-900 border border-zinc-900/50 cursor-zoom-in overflow-hidden group"
-                        onClick={() => setSelectedImage(foto)}
-                      >
-                        <Image src={foto} alt="BTS" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
-                      </div>
-                    ))}
-                  </div>
-                ) : (
+                {/* AANGEPASTE LOGICA HIERONDER */}
+                {fase.isScenes ? (
                   <div className="space-y-20">
-                    {/* Fix: Gebruik fase.scenes?.map */}
                     {fase.scenes?.map((scene, idx) => (
                       <div key={idx} className="space-y-5">
                         <div className="flex items-center gap-4">
                           <span className="h-[1px] w-8 bg-zinc-500"></span>
                           <h3 className="text-[10px] uppercase tracking-[0.5em] text-white font-bold">{scene.naam}</h3>
                         </div>
-                        
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 h-auto md:h-[500px]">
-                          <div 
-                            className="md:col-span-2 relative h-[300px] md:h-full bg-zinc-900 border border-zinc-900/50 cursor-zoom-in overflow-hidden group"
-                            onClick={() => setSelectedImage(scene.fotos[0])}
-                          >
+                          <div className="md:col-span-2 relative h-[300px] md:h-full bg-zinc-900 border border-zinc-900/50 cursor-zoom-in overflow-hidden group" onClick={() => setSelectedImage(scene.fotos[0])}>
                             <Image src={scene.fotos[0]} alt={scene.naam} fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
                           </div>
-                          
                           <div className="grid grid-rows-2 gap-4 h-[400px] md:h-full">
-                            <div 
-                              className="relative bg-zinc-900 border border-zinc-900/50 cursor-zoom-in overflow-hidden group"
-                              onClick={() => setSelectedImage(scene.fotos[1])}
-                            >
+                            <div className="relative bg-zinc-900 border border-zinc-900/50 cursor-zoom-in overflow-hidden group" onClick={() => setSelectedImage(scene.fotos[1])}>
                               <Image src={scene.fotos[1]} alt={scene.naam} fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
                             </div>
-                            <div 
-                              className="relative bg-zinc-900 border border-zinc-900/50 cursor-zoom-in overflow-hidden group"
-                              onClick={() => setSelectedImage(scene.fotos[2])}
-                            >
+                            <div className="relative bg-zinc-900 border border-zinc-900/50 cursor-zoom-in overflow-hidden group" onClick={() => setSelectedImage(scene.fotos[2])}>
                               <Image src={scene.fotos[2]} alt={scene.naam} fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
                             </div>
                           </div>
                         </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className={`grid gap-4 ${fase.fotos && fase.fotos.length === 2 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 md:grid-cols-3'}`}>
+                    {fase.fotos?.map((foto, idx) => (
+                      <div key={idx} className="relative aspect-[3/2] bg-zinc-900 border border-zinc-900/50 cursor-zoom-in overflow-hidden group" onClick={() => setSelectedImage(foto)}>
+                        <Image src={foto} alt="BTS" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
                       </div>
                     ))}
                   </div>
@@ -179,7 +150,6 @@ export default function BehindTheScenes() {
             </section>
           ))}
         </div>
-        
         <div className="h-24" />
       </main>
     </div>
