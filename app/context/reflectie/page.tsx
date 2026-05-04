@@ -7,16 +7,16 @@ export default function Reflectie() {
       
       {/* Navigatie */}
       <nav className="sticky top-0 z-50 bg-black/90 backdrop-blur-md border-b border-zinc-900 px-12 py-8 flex justify-between items-center">
-        <Link href="/" className="text-white font-bold tracking-[0.5em] text-[11px] uppercase hover:opacity-70 transition-all duration-500 leading-none">
+        <Link href="/" className="text-white font-bold tracking-[0.5em] text-[11px] uppercase hover:opacity-70 transition-all duration-500">
           Luka Verhaert
         </Link>
-        <div className="flex gap-16 text-[11px] uppercase tracking-[0.5em] font-medium leading-none">
+        <div className="flex gap-16 text-[11px] uppercase tracking-[0.5em] font-medium">
           <Link href="/fotoreeks" className="text-zinc-500 hover:text-white transition-colors">Fotoreeks</Link>
           <Link href="/context" className="text-white relative group">
-            Reflectie
+            Context
             <span className="absolute -bottom-2 left-0 w-full h-[1px] bg-white" />
           </Link>
-          <Link href="/behind-the-scenes" className="text-zinc-500 hover:text-white transition-colors">Proces</Link>
+          <Link href="/partners" className="text-zinc-500 hover:text-white transition-colors">Partners</Link>
         </div>
       </nav>
 
